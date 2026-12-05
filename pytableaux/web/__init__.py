@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import mimetypes
 import os.path
-from datetime import datetime
+from datetime import datetime, UTC
 from enum import Enum, auto
 from types import MappingProxyType as MapProxy
 from typing import Any, Mapping
@@ -197,7 +197,7 @@ class StaticResource:
         if isinstance(content, str):
             content = content.encode('utf-8')
         self.content = content
-        modstr = datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S GMT")
+        modstr = datetime.now(tz=UTC).strftime("%a, %d %b %Y %H:%M:%S GMT")
         self.modtime = datetime.strptime(modstr, "%a, %d %b %Y %H:%M:%S %Z")
         self.headers = MapProxy({
             'Content-Type': mimetypes.guess_type(path)[0],

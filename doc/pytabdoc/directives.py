@@ -818,6 +818,7 @@ def setup(app: Sphinx):
     app.add_config_value(ConfKey.truth_table_template, 'truth_table.jinja2', 'env', [str])
     app.add_config_value(ConfKey.truth_table_reverse, True, 'env', [bool])
 
+
     app.add_event(SphinxEvent.IncludeRead)
     app.add_directive('include',   Include, override = True)
     app.add_directive('csv-table', CSVTable, override = True)

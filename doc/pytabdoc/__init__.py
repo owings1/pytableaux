@@ -105,7 +105,7 @@ logger = logging.getLogger(__name__)
 class SphinxEvent(str, Enum):
     'Custom Sphinx event names.'
 
-    IncludeRead = 'include-read'
+    IncludeRead = 'include-read1'
 
 class ConfKey(str, Enum):
     'Custom config keys.'

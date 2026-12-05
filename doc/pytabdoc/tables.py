@@ -76,6 +76,8 @@ class Reprer(reprlib.Repr, dict, metaclass = abcs.AbcMeta):
         maxstring =   30 * 2,
         maxlong   =   40 * 2,
         maxother  =   30 * 2,
+        fillvalue =    '...',
+        indent    =     None,
 
         lw = repr))
 

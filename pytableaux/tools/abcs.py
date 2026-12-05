@@ -486,6 +486,8 @@ class EbcMeta(_enum.EnumMeta):
             if isinstance(value, slice):
                 return cls._seq[value]
             raise
+        if isinstance(value, slice):
+            return cls._seq[value]
         # It must be a pseudo member, since it was not in _lookup.
         return cls._lookup.pseudo(
             # Will raise ValueError for bad value.
@@ -514,7 +516,7 @@ class EbcMeta(_enum.EnumMeta):
     def __getitem__(cls: type[_EnumT], key, /) -> _EnumT:
         try:
             return cls._lookup[key]
-        except TypeError:
+        except (KeyError, TypeError):
             if isinstance(key, slice):
                 return cls._seq[key]
             raise
